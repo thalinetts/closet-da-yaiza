@@ -82,14 +82,14 @@ body{
 
 .grade{
   position:absolute;left:calc(var(--u)*34);right:calc(var(--u)*34);top:calc(var(--u)*50);bottom:calc(var(--u)*132);
-  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:calc(var(--u)*30);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:calc(var(--u)*30);
 }
 .slot{
   position:relative;background:var(--slot);border:calc(var(--u)*7) solid var(--slot-b);border-radius:calc(var(--u)*28);
-  cursor:pointer;padding:calc(var(--u)*18);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;padding:0;min-width:0;min-height:0;display:block;
   box-shadow:0 calc(var(--u)*9) 0 var(--slot-b);transition:transform .12s, box-shadow .12s;
 }
-.slot img{max-width:100%;max-height:100%;object-fit:contain;display:block;pointer-events:none}
+.slot img{position:absolute;left:calc(var(--u)*18);top:calc(var(--u)*18);width:calc(100% - var(--u)*36);height:calc(100% - var(--u)*36);object-fit:contain;display:block;pointer-events:none}
 .slot:active{transform:translateY(calc(var(--u)*6));box-shadow:0 calc(var(--u)*3) 0 var(--slot-b)}
 .slot[aria-pressed="true"]{background:#fff;border-color:var(--plum);box-shadow:0 calc(var(--u)*9) 0 var(--plum),0 0 0 calc(var(--u)*8) var(--butter)}
 .slot[aria-pressed="true"]::after{
