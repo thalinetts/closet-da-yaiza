@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Closetinho da Yaiza</title>
+<meta name="description" content="Um joguinho de vestir a Yaiza: escolha tops, saias, meias, sapatos e joias e monte o look do dia.">
+<meta name="theme-color" content="#E0DC6A">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#4A1F6E; --butter:#FFF47A; --mustard:#E5B91B; --wall:#E0DC6A; --cream:#FFFBE0;
+  --font:'Fredoka','Nunito','Segoe UI Rounded','Trebuchet MS',system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  background:var(--wall) repeating-linear-gradient(90deg,transparent 0 56px,rgba(255,255,255,.28) 56px 112px);
+  font-family:var(--font);color:var(--plum);
+  display:flex;justify-content:center;align-items:center;overflow:hidden;
+}
+.game{
+  --u:calc(100cqw / 1104);
+  container-type:inline-size;
+  position:relative;
+  width:min(100vw,50dvh);
+  aspect-ratio:1/2;
+  background:var(--wall);
+  overflow:hidden;
+  box-shadow:0 0 0 calc(var(--u)*0) transparent,0 18px 60px rgba(74,31,110,.28);
+  user-select:none;-webkit-user-select:none;
+}
+@media (min-width:700px){.game{border-radius:calc(var(--u)*36)}}
+
+/* ---------- palco ---------- */
+.palco{position:absolute;left:0;top:0;width:100%;height:54.35%;}
+.palco>img.fundo{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.itens{position:absolute;inset:0}
+.itens img{position:absolute;display:block;pointer-events:none;opacity:0;visibility:hidden}
+.itens img.on{opacity:1;visibility:visible;animation:entra .22s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(calc(var(--u)*-10)) scale(.97)}to{opacity:1;transform:none}}
+
+/* ---------- cabeçalho ---------- */
+.topo{position:absolute;left:calc(var(--u)*28);top:calc(var(--u)*28);right:calc(var(--u)*28);display:flex;align-items:flex-start;justify-content:space-between;gap:calc(var(--u)*16);z-index:5}
+.marca{display:flex;align-items:center;gap:calc(var(--u)*14);background:var(--butter);border:calc(var(--u)*5) solid var(--plum);border-radius:calc(var(--u)*60);padding:calc(var(--u)*8) calc(var(--u)*30) calc(var(--u)*8) calc(var(--u)*10);box-shadow:0 calc(var(--u)*8) 0 rgba(74,31,110,.25)}
+.marca img{width:calc(var(--u)*92);height:calc(var(--u)*92);display:block;border-radius:50%}
+.marca h1{margin:0;font-size:calc(var(--u)*50);line-height:.95;font-weight:700;letter-spacing:.2px}
+.marca h1 small{display:block;font-size:calc(var(--u)*29);font-weight:500;opacity:.8;margin-bottom:calc(var(--u)*2)}
+.acoes{display:flex;flex-direction:column;gap:calc(var(--u)*14);align-items:flex-end}
+.acoes button{
+  font:600 calc(var(--u)*32)/1 var(--font);color:var(--plum);
+  background:var(--cream);border:calc(var(--u)*5) solid var(--plum);border-radius:calc(var(--u)*44);
+  padding:calc(var(--u)*16) calc(var(--u)*28);cursor:pointer;
+  box-shadow:0 calc(var(--u)*7) 0 rgba(74,31,110,.28);
+  transition:transform .12s, box-shadow .12s, background .12s;
+}
+.acoes button:hover{background:#fff}
+.acoes button:active{transform:translateY(calc(var(--u)*5));box-shadow:0 calc(var(--u)*2) 0 rgba(74,31,110,.28)}
+
+/* ---------- painel ---------- */
+.painel{
+  --tab:#D8B0D8; --tab-b:#C03CC0; --pnl:#E6CBE6; --slot:#FBF1FB; --slot-b:#9B6FC0;
+  position:absolute;left:0;right:0;top:53.3%;bottom:0;
+  background:var(--pnl);border-top:calc(var(--u)*7) solid var(--tab-b);
+  transition:background .25s;
+  z-index:6;
+}
+.abas{position:absolute;left:0;right:0;top:calc(var(--u)*-114);height:calc(var(--u)*114);display:flex;gap:calc(var(--u)*6);padding:0 calc(var(--u)*10)}
+.aba{
+  flex:1;border:calc(var(--u)*6) solid var(--b);border-bottom:0;border-radius:calc(var(--u)*26) calc(var(--u)*26) 0 0;
+  background:var(--c);cursor:pointer;margin-top:calc(var(--u)*22);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2);
+  font:600 calc(var(--u)*24)/1 var(--font);color:var(--plum);padding:0 0 calc(var(--u)*14);
+  transition:margin-top .15s, filter .15s;filter:saturate(.8) brightness(.98);
+}
+.aba img{width:calc(var(--u)*56);height:calc(var(--u)*56);object-fit:contain;display:block}
+.aba[aria-selected="true"]{margin-top:0;filter:none;height:calc(var(--u)*126);align-self:flex-end;box-shadow:0 calc(var(--u)*8) 0 0 var(--c)}
+.aba:focus-visible,.slot:focus-visible,.pg button:focus-visible,.acoes button:focus-visible{outline:calc(var(--u)*6) solid var(--plum);outline-offset:calc(var(--u)*3)}
+
+.grade{
+  position:absolute;left:calc(var(--u)*34);right:calc(var(--u)*34);top:calc(var(--u)*50);bottom:calc(var(--u)*132);
+  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:calc(var(--u)*30);
+}
+.slot{
+  position:relative;background:var(--slot);border:calc(var(--u)*7) solid var(--slot-b);border-radius:calc(var(--u)*28);
+  cursor:pointer;padding:calc(var(--u)*18);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 calc(var(--u)*9) 0 var(--slot-b);transition:transform .12s, box-shadow .12s;
+}
+.slot img{max-width:100%;max-height:100%;object-fit:contain;display:block;pointer-events:none}
+.slot:active{transform:translateY(calc(var(--u)*6));box-shadow:0 calc(var(--u)*3) 0 var(--slot-b)}
+.slot[aria-pressed="true"]{background:#fff;border-color:var(--plum);box-shadow:0 calc(var(--u)*9) 0 var(--plum),0 0 0 calc(var(--u)*8) var(--butter)}
+.slot[aria-pressed="true"]::after{
+  content:"";position:absolute;right:calc(var(--u)*-14);top:calc(var(--u)*-14);width:calc(var(--u)*46);height:calc(var(--u)*46);border-radius:50%;
+  background:var(--plum) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFF47A' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/62% no-repeat;
+}
+.slot.vazio{visibility:hidden}
+
+.pg{position:absolute;left:calc(var(--u)*34);right:calc(var(--u)*34);bottom:calc(var(--u)*24);height:calc(var(--u)*88);display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*14)}
+.pg button{
+  width:calc(var(--u)*88);height:calc(var(--u)*88);border-radius:50%;border:calc(var(--u)*6) solid var(--plum);background:var(--cream);color:var(--plum);
+  cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 calc(var(--u)*6) 0 rgba(74,31,110,.28);
+}
+.pg button:disabled{opacity:.35;cursor:default}
+.pg button svg{width:55%;height:55%}
+.legenda{flex:1;text-align:center;min-width:0}
+.legenda b{display:block;font-weight:600;font-size:calc(var(--u)*38);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pontos{display:flex;justify-content:center;gap:calc(var(--u)*12);margin-top:calc(var(--u)*8)}
+.pontos i{width:calc(var(--u)*16);height:calc(var(--u)*16);border-radius:50%;background:var(--plum);opacity:.28}
+.pontos i.at{opacity:1}
+
+.aviso{position:absolute;left:50%;top:calc(var(--u)*170);transform:translateX(-50%);background:var(--plum);color:var(--butter);font:500 calc(var(--u)*32)/1.25 var(--font);padding:calc(var(--u)*16) calc(var(--u)*30);border-radius:calc(var(--u)*36);z-index:9;max-width:88%;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.aviso.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="game" id="game">
+  <section class="palco" id="palco" aria-label="Yaiza">
+    <img class="fundo" src="assets/cenario.webp" alt="">
+    <img class="fundo" src="assets/yaiza.webp" alt="Yaiza, de pé no quarto, com as mãos para cima">
+    <div class="itens" id="itens"></div>
+  </section>
+
+  <header class="topo">
+    <div class="marca"><img src="assets/logo.png" alt=""><h1><small>Closetinho da</small>Yaiza</h1></div>
+    <div class="acoes">
+      <button type="button" id="btnSurpresa">Surpresa</button>
+      <button type="button" id="btnLimpar">Tirar tudo</button>
+      <button type="button" id="btnFoto">Tirar foto</button>
+    </div>
+  </header>
+
+  <section class="painel" id="painel" aria-label="Peças">
+    <div class="abas" id="abas" role="tablist"></div>
+    <div class="grade" id="grade" role="tabpanel"></div>
+    <div class="pg">
+      <button type="button" id="ant" aria-label="Página anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="legenda"><b id="nome">&nbsp;</b><div class="pontos" id="pontos"></div></div>
+      <button type="button" id="prox" aria-label="Próxima página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </section>
+  <div class="aviso" id="aviso" role="status"></div>
+</main>
+
+<script>
+const ITENS = [{"id":"camisas-00-gustavo","cat":"camisas","nome":"Camisetão","z":20,"x":420.8,"y":312.5,"w":208,"h":310},{"id":"camisas-01-illustration2","cat":"camisas","nome":"Faixinha branca","z":20,"x":460.0,"y":372.1,"w":180,"h":76},{"id":"camisas-02-abelha","cat":"camisas","nome":"Listradinho abelha","z":20,"x":405.0,"y":310.7,"w":270,"h":279},{"id":"camisas-03-body","cat":"camisas","nome":"Body vermelho","z":20,"x":447.6,"y":315.0,"w":155,"h":320},{"id":"camisas-04-cropped","cat":"camisas","nome":"Cropped amarelo","z":20,"x":445.0,"y":327.8,"w":210,"h":184},{"id":"camisas-05-onca","cat":"camisas","nome":"Body de onça","z":20,"x":446.5,"y":315.0,"w":157,"h":320},{"id":"camisas-06-renda","cat":"camisas","nome":"Corselet de renda","z":20,"x":432.5,"y":336.5,"w":235,"h":207},{"id":"camisas-07-sutia","cat":"camisas","nome":"Sutiã amarelo","z":20,"x":450.0,"y":294.0,"w":200,"h":192},{"id":"camisas-08-1","cat":"camisas","nome":"Jaqueta militar","z":35,"x":375.0,"y":321.4,"w":300,"h":187},{"id":"vestido-09-bermudao","cat":"vestido","nome":"Bermudão abacaxi","z":30,"x":403.3,"y":527.5,"w":253,"h":330},{"id":"vestido-10-casacao","cat":"vestido","nome":"Casacão militar","z":35,"x":330.0,"y":294.4,"w":390,"h":241},{"id":"vestido-11-illustration2","cat":"vestido","nome":"Biquíni amarelo","z":30,"x":452.5,"y":554.3,"w":135,"h":91},{"id":"vestido-12-calcao","cat":"vestido","nome":"Regatão","z":30,"x":439.3,"y":310.0,"w":191,"h":330},{"id":"vestido-13-corrente","cat":"vestido","nome":"Correntes douradas","z":30,"x":452.9,"y":320.0,"w":154,"h":300},{"id":"vestido-14-jardineira-alta","cat":"vestido","nome":"Jardineira","z":30,"x":423.7,"y":320.0,"w":213,"h":325},{"id":"vestido-15-jardineira-baixada","cat":"vestido","nome":"Jardineira baixada","z":30,"x":385.0,"y":497.7,"w":280,"h":205},{"id":"vestido-16-mini-saia","cat":"vestido","nome":"Mini saia","z":30,"x":405.0,"y":568.5,"w":240,"h":98},{"id":"vestido-17-mini-short-amarelo","cat":"vestido","nome":"Mini short amarelo","z":30,"x":415.0,"y":564.4,"w":220,"h":121},{"id":"vestido-18-mini-short","cat":"vestido","nome":"Mini short preto","z":30,"x":415.0,"y":564.4,"w":220,"h":121},{"id":"vestido-19-saia-longa","cat":"vestido","nome":"Saia longa","z":30,"x":425.4,"y":560.0,"w":209,"h":460},{"id":"vestido-20-sei-la-o-nome-nude","cat":"vestido","nome":"Body nude","z":30,"x":431.0,"y":380.0,"w":208,"h":280},{"id":"vestido-21-sei-la-o-nome","cat":"vestido","nome":"Body preto","z":30,"x":431.0,"y":380.0,"w":208,"h":280},{"id":"pernas-22-1","cat":"pernas","nome":"Meia-calça de renda","z":10,"x":417.4,"y":576.4,"w":255,"h":531},{"id":"pernas-23-2","cat":"pernas","nome":"Meiinhas nude","z":10,"x":435.0,"y":936.6,"w":237,"h":168},{"id":"pernas-24-3","cat":"pernas","nome":"Meiinhas abelha","z":10,"x":435.0,"y":936.6,"w":237,"h":168},{"id":"pernas-25-4","cat":"pernas","nome":"Meia-calça de estrelas","z":10,"x":417.4,"y":576.4,"w":255,"h":531},{"id":"pernas-26-5","cat":"pernas","nome":"Meia-calça cinza","z":10,"x":416.8,"y":658.3,"w":256,"h":449},{"id":"pernas-27-6","cat":"pernas","nome":"Meia-calça de onça","z":10,"x":416.8,"y":658.3,"w":256,"h":449},{"id":"pernas-28-7","cat":"pernas","nome":"Meia 7/8 de renda","z":10,"x":416.8,"y":658.3,"w":256,"h":449},{"id":"pernas-29-d","cat":"pernas","nome":"Polainas abelha","z":11,"x":422.5,"y":841.4,"w":245,"h":167},{"id":"pernas-30-illustration2","cat":"pernas","nome":"Liga amarela","z":11,"x":540.0,"y":691.2,"w":100,"h":68},{"id":"calcado-31-bota","cat":"calcado","nome":"Plataforma amarela","z":40,"x":420.0,"y":904.7,"w":280,"h":201},{"id":"calcado-32-chinelo","cat":"calcado","nome":"Chinelo","z":40,"x":415.0,"y":1052.6,"w":290,"h":55},{"id":"calcado-33-casaco","cat":"calcado","nome":"Tênis amarelo","z":40,"x":420.0,"y":968.5,"w":280,"h":148},{"id":"acessorios-34-1","cat":"acessorios","nome":"Cinto de correntes","z":50,"x":440.0,"y":494.8,"w":180,"h":70},{"id":"acessorios-35-2","cat":"acessorios","nome":"Gargantilha dourada","z":50,"x":477.5,"y":286.7,"w":75,"h":67},{"id":"acessorios-36-3","cat":"acessorios","nome":"Colares em camadas","z":50,"x":440.0,"y":320.7,"w":190,"h":129},{"id":"acessorios-37-4","cat":"acessorios","nome":"Corrente fininha","z":50,"x":477.5,"y":300.6,"w":75,"h":54},{"id":"acessorios-38-5","cat":"acessorios","nome":"Corrente cruzada","z":50,"x":440.0,"y":350.7,"w":220,"h":199},{"id":"acessorios-39-6","cat":"acessorios","nome":"Gargantilha de pérolas","z":50,"x":475.0,"y":286.8,"w":80,"h":71},{"id":"acessorios-40-7","cat":"acessorios","nome":"Gargantilha com coraçãozinho","z":50,"x":475.0,"y":286.8,"w":80,"h":71},{"id":"acessorios-41-8","cat":"acessorios","nome":"Colar de pérolas curto","z":50,"x":457.5,"y":307.8,"w":115,"h":24},{"id":"acessorios-42-9","cat":"acessorios","nome":"Colar de pérolas longo","z":50,"x":452.5,"y":328.8,"w":145,"h":92},{"id":"acessorios-43-10","cat":"acessorios","nome":"Brincos de pérola","z":50,"x":452.5,"y":255.3,"w":20,"h":34,"espelho":{"x":527.5,"y":255.5}},{"id":"acessorios-44-11","cat":"acessorios","nome":"Gargantilha tripla","z":50,"x":465.0,"y":286.5,"w":100,"h":77},{"id":"acessorios-45-12","cat":"acessorios","nome":"Brincos de bolinha","z":50,"x":456.0,"y":270.7,"w":13,"h":14,"espelho":{"x":531.0,"y":270.5}},{"id":"acessorios-46-illustration2","cat":"acessorios","nome":"Gargantilha de onça","z":50,"x":457.5,"y":300.3,"w":115,"h":29}];
+
+const CATS = [
+  {id:'camisas',   nome:'Tops',     multi:false, icone:'camisas-07-sutia',        cor:{tab:'#D8B0D8',b:'#C03CC0',pnl:'#E6CBE6',slot:'#FBF1FB',sb:'#9B6FC0'}},
+  {id:'vestido',   nome:'Peças',    multi:false, icone:'vestido-16-mini-saia',    cor:{tab:'#B8DCB8',b:'#4BAF4B',pnl:'#CDE8CD',slot:'#F2FAF2',sb:'#5FAF74'}},
+  {id:'pernas',    nome:'Meias',    multi:false, icone:'pernas-22-1',             cor:{tab:'#B0D4D8',b:'#2A9AA8',pnl:'#C8E3E6',slot:'#F0FAFB',sb:'#4FAAB6'}},
+  {id:'calcado',   nome:'Sapatos',  multi:false, icone:'calcado-31-bota',         cor:{tab:'#FFF47A',b:'#C08A10',pnl:'#FFF7A0',slot:'#FFFDE2',sb:'#D9A81E'}},
+  {id:'acessorios',nome:'Joias',    multi:true,  icone:'acessorios-42-9',         cor:{tab:'#B0B0D8',b:'#3A3AA8',pnl:'#CACAE8',slot:'#F3F3FC',sb:'#6E6EC0'}},
+];
+const POR_PAGINA = 6;
+const CHAVE = 'closetinho-yaiza-v1';
+const porId = Object.fromEntries(ITENS.map(i=>[i.id,i]));
+const $ = s => document.querySelector(s);
+const W = 1104, H = 2208;
+
+const estado = { sel:{camisas:null,vestido:null,pernas:null,calcado:null,acessorios:[]}, aba:'camisas', pag:{} };
+CATS.forEach(c=>estado.pag[c.id]=0);
+
+/* ---------- palco ---------- */
+const camada = $('#itens');
+const imgs = {};
+const ALTURA_PALCO = 1200; // px do cenário no sistema 1104x2208
+ITENS.forEach(it=>{
+  const mk = (pos, flip)=>{
+    const im = new Image();
+    im.src = `assets/itens/${it.id}.webp`; im.alt=''; im.decoding='async';
+    im.style.left = (pos.x/W*100)+'%';
+    im.style.top = (pos.y/ALTURA_PALCO*100)+'%';
+    im.style.width = (it.w/W*100)+'%';
+    im.style.zIndex = it.z;
+    if(flip) im.style.transform='scaleX(-1)';
+    camada.appendChild(im); return im;
+  };
+  const lista=[mk(it)];
+  if(it.espelho) lista.push(mk(it.espelho,true));
+  imgs[it.id]=lista;
+});
+
+function selecionados(){
+  const s=estado.sel; return [s.camisas,s.vestido,s.pernas,s.calcado,...s.acessorios].filter(Boolean);
+}
+function pintaPalco(){
+  const on = new Set(selecionados());
+  ITENS.forEach(it=>imgs[it.id].forEach(im=>{
+    const liga = on.has(it.id);
+    if(liga && !im.classList.contains('on')){ im.classList.add('on'); }
+    if(!liga) im.classList.remove('on');
+  }));
+}
+
+/* ---------- painel ---------- */
+const abas = $('#abas'), grade = $('#grade'), painel = $('#painel');
+CATS.forEach(c=>{
+  const b = document.createElement('button');
+  b.type='button'; b.className='aba'; b.role='tab'; b.dataset.id=c.id;
+  b.style.setProperty('--c',c.cor.tab); b.style.setProperty('--b',c.cor.b);
+  b.innerHTML = `<img src="assets/thumbs/${c.icone}.webp" alt=""><span>${c.nome}</span>`;
+  b.addEventListener('click',()=>{estado.aba=c.id;pintaPainel();salva();});
+  abas.appendChild(b);
+});
+
+function itensDaAba(){ return ITENS.filter(i=>i.cat===estado.aba); }
+function estaOn(id){ const s=estado.sel[estado.aba]; return Array.isArray(s)? s.includes(id) : s===id; }
+
+function pintaPainel(){
+  const c = CATS.find(x=>x.id===estado.aba);
+  const k = c.cor;
+  painel.style.setProperty('--tab',k.tab); painel.style.setProperty('--tab-b',k.b);
+  painel.style.setProperty('--pnl',k.pnl); painel.style.setProperty('--slot',k.slot); painel.style.setProperty('--slot-b',k.sb);
+  abas.querySelectorAll('.aba').forEach(a=>a.setAttribute('aria-selected',a.dataset.id===estado.aba));
+  const lista = itensDaAba();
+  const paginas = Math.max(1,Math.ceil(lista.length/POR_PAGINA));
+  estado.pag[c.id] = Math.min(estado.pag[c.id],paginas-1);
+  const p = estado.pag[c.id];
+  grade.innerHTML='';
+  for(let n=0;n<POR_PAGINA;n++){
+    const it = lista[p*POR_PAGINA+n];
+    const b = document.createElement('button'); b.type='button';
+    if(!it){ b.className='slot vazio'; b.tabIndex=-1; b.setAttribute('aria-hidden','true'); grade.appendChild(b); continue; }
+    b.className='slot'; b.title=it.nome; b.setAttribute('aria-label',it.nome);
+    b.setAttribute('aria-pressed',estaOn(it.id));
+    b.innerHTML=`<img src="assets/thumbs/${it.id}.webp" alt="">`;
+    b.addEventListener('click',()=>alterna(it));
+    b.addEventListener('pointerenter',()=>$('#nome').textContent=it.nome);
+    b.addEventListener('focus',()=>$('#nome').textContent=it.nome);
+    grade.appendChild(b);
+  }
+  $('#ant').disabled = p===0; $('#prox').disabled = p>=paginas-1;
+  $('#pontos').innerHTML = Array.from({length:paginas},(_,i)=>`<i class="${i===p?'at':''}"></i>`).join('');
+  legenda();
+}
+function legenda(){
+  const s = estado.sel[estado.aba];
+  const ids = Array.isArray(s)? s : (s?[s]:[]);
+  $('#nome').innerHTML = ids.length ? (ids.length>1? `${ids.length} joias` : porId[ids[0]].nome) : '&nbsp;';
+}
+function alterna(it){
+  const s = estado.sel;
+  if(it.cat==='acessorios'){
+    const i = s.acessorios.indexOf(it.id);
+    if(i>=0) s.acessorios.splice(i,1); else s.acessorios.push(it.id);
+  } else {
+    s[it.cat] = s[it.cat]===it.id ? null : it.id;
+  }
+  pintaPalco(); pintaPainel(); salva();
+}
+$('#ant').addEventListener('click',()=>{estado.pag[estado.aba]--;pintaPainel();});
+$('#prox').addEventListener('click',()=>{estado.pag[estado.aba]++;pintaPainel();});
+
+/* ---------- botões ---------- */
+let tAviso;
+function aviso(t){ const a=$('#aviso'); a.textContent=t; a.classList.add('on'); clearTimeout(tAviso); tAviso=setTimeout(()=>a.classList.remove('on'),2400); }
+
+$('#btnLimpar').addEventListener('click',()=>{
+  estado.sel={camisas:null,vestido:null,pernas:null,calcado:null,acessorios:[]};
+  pintaPalco(); pintaPainel(); salva();
+});
+$('#btnSurpresa').addEventListener('click',()=>{
+  const pick = (cat,chance)=>{ const l=ITENS.filter(i=>i.cat===cat); return Math.random()<chance? l[Math.floor(Math.random()*l.length)].id : null; };
+  const s = {camisas:pick('camisas',.85), vestido:pick('vestido',.7), pernas:pick('pernas',.55), calcado:pick('calcado',.9), acessorios:[]};
+  const jo = ITENS.filter(i=>i.cat==='acessorios').sort(()=>Math.random()-.5).slice(0,Math.floor(Math.random()*3));
+  s.acessorios = jo.map(i=>i.id);
+  estado.sel = s; pintaPalco(); pintaPainel(); salva();
+  aviso('Look surpresa pronto!');
+});
+$('#btnFoto').addEventListener('click', async ()=>{
+  try{
+    const cv = document.createElement('canvas'); cv.width=W; cv.height=ALTURA_PALCO;
+    const g = cv.getContext('2d');
+    const carrega = src => new Promise((ok,err)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=err;i.src=src;});
+    g.drawImage(await carrega('assets/cenario.webp'),0,0,W,ALTURA_PALCO);
+    g.drawImage(await carrega('assets/yaiza.webp'),0,0,W,ALTURA_PALCO);
+    const on = selecionados().map(id=>porId[id]).sort((a,b)=>a.z-b.z);
+    for(const it of on){
+      const im = await carrega(`assets/itens/${it.id}.webp`);
+      g.drawImage(im,it.x,it.y,it.w,it.h);
+      if(it.espelho){ g.save(); g.translate(it.espelho.x+it.w,it.espelho.y); g.scale(-1,1); g.drawImage(im,0,0,it.w,it.h); g.restore(); }
+    }
+    const blob = await new Promise(r=>cv.toBlob(r,'image/png'));
+    const arq = new File([blob],'look-da-yaiza.png',{type:'image/png'});
+    if(navigator.canShare && navigator.canShare({files:[arq]})){
+      try{ await navigator.share({files:[arq],title:'Closetinho da Yaiza'}); return; }catch(e){ if(e&&e.name==='AbortError') return; }
+    }
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='look-da-yaiza.png'; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    aviso('Foto salva!');
+  }catch(e){
+    aviso('Para tirar foto, abra o jogo pelo link da internet.');
+  }
+});
+
+/* ---------- salvar o último look ---------- */
+function salva(){ try{ localStorage.setItem(CHAVE,JSON.stringify({sel:estado.sel,aba:estado.aba})); }catch(e){} }
+function carrega(){
+  try{
+    const d = JSON.parse(localStorage.getItem(CHAVE)||'null'); if(!d) return;
+    const ok = id=>porId[id]?id:null;
+    estado.sel = {camisas:ok(d.sel.camisas),vestido:ok(d.sel.vestido),pernas:ok(d.sel.pernas),calcado:ok(d.sel.calcado),acessorios:(d.sel.acessorios||[]).filter(ok)};
+    if(CATS.some(c=>c.id===d.aba)) estado.aba=d.aba;
+  }catch(e){}
+}
+carrega(); pintaPalco(); pintaPainel();
+</script>
+</body>
+</html>

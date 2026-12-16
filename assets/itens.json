@@ -1,0 +1,480 @@
+[
+ {
+  "id": "camisas-00-gustavo",
+  "cat": "camisas",
+  "nome": "Camisetão",
+  "z": 20,
+  "x": 420.8,
+  "y": 312.5,
+  "w": 208,
+  "h": 310
+ },
+ {
+  "id": "camisas-01-illustration2",
+  "cat": "camisas",
+  "nome": "Faixinha branca",
+  "z": 20,
+  "x": 460.0,
+  "y": 372.1,
+  "w": 180,
+  "h": 76
+ },
+ {
+  "id": "camisas-02-abelha",
+  "cat": "camisas",
+  "nome": "Listradinho abelha",
+  "z": 20,
+  "x": 405.0,
+  "y": 310.7,
+  "w": 270,
+  "h": 279
+ },
+ {
+  "id": "camisas-03-body",
+  "cat": "camisas",
+  "nome": "Body vermelho",
+  "z": 20,
+  "x": 447.6,
+  "y": 315.0,
+  "w": 155,
+  "h": 320
+ },
+ {
+  "id": "camisas-04-cropped",
+  "cat": "camisas",
+  "nome": "Cropped amarelo",
+  "z": 20,
+  "x": 445.0,
+  "y": 327.8,
+  "w": 210,
+  "h": 184
+ },
+ {
+  "id": "camisas-05-onca",
+  "cat": "camisas",
+  "nome": "Body de onça",
+  "z": 20,
+  "x": 446.5,
+  "y": 315.0,
+  "w": 157,
+  "h": 320
+ },
+ {
+  "id": "camisas-06-renda",
+  "cat": "camisas",
+  "nome": "Corselet de renda",
+  "z": 20,
+  "x": 432.5,
+  "y": 336.5,
+  "w": 235,
+  "h": 207
+ },
+ {
+  "id": "camisas-07-sutia",
+  "cat": "camisas",
+  "nome": "Sutiã amarelo",
+  "z": 20,
+  "x": 450.0,
+  "y": 294.0,
+  "w": 200,
+  "h": 192
+ },
+ {
+  "id": "camisas-08-1",
+  "cat": "camisas",
+  "nome": "Jaqueta militar",
+  "z": 35,
+  "x": 375.0,
+  "y": 321.4,
+  "w": 300,
+  "h": 187
+ },
+ {
+  "id": "vestido-09-bermudao",
+  "cat": "vestido",
+  "nome": "Bermudão abacaxi",
+  "z": 30,
+  "x": 403.3,
+  "y": 527.5,
+  "w": 253,
+  "h": 330
+ },
+ {
+  "id": "vestido-10-casacao",
+  "cat": "vestido",
+  "nome": "Casacão militar",
+  "z": 35,
+  "x": 330.0,
+  "y": 294.4,
+  "w": 390,
+  "h": 241
+ },
+ {
+  "id": "vestido-11-illustration2",
+  "cat": "vestido",
+  "nome": "Biquíni amarelo",
+  "z": 30,
+  "x": 452.5,
+  "y": 554.3,
+  "w": 135,
+  "h": 91
+ },
+ {
+  "id": "vestido-12-calcao",
+  "cat": "vestido",
+  "nome": "Regatão",
+  "z": 30,
+  "x": 439.3,
+  "y": 310.0,
+  "w": 191,
+  "h": 330
+ },
+ {
+  "id": "vestido-13-corrente",
+  "cat": "vestido",
+  "nome": "Correntes douradas",
+  "z": 30,
+  "x": 452.9,
+  "y": 320.0,
+  "w": 154,
+  "h": 300
+ },
+ {
+  "id": "vestido-14-jardineira-alta",
+  "cat": "vestido",
+  "nome": "Jardineira",
+  "z": 30,
+  "x": 423.7,
+  "y": 320.0,
+  "w": 213,
+  "h": 325
+ },
+ {
+  "id": "vestido-15-jardineira-baixada",
+  "cat": "vestido",
+  "nome": "Jardineira baixada",
+  "z": 30,
+  "x": 385.0,
+  "y": 497.7,
+  "w": 280,
+  "h": 205
+ },
+ {
+  "id": "vestido-16-mini-saia",
+  "cat": "vestido",
+  "nome": "Mini saia",
+  "z": 30,
+  "x": 405.0,
+  "y": 568.5,
+  "w": 240,
+  "h": 98
+ },
+ {
+  "id": "vestido-17-mini-short-amarelo",
+  "cat": "vestido",
+  "nome": "Mini short amarelo",
+  "z": 30,
+  "x": 415.0,
+  "y": 564.4,
+  "w": 220,
+  "h": 121
+ },
+ {
+  "id": "vestido-18-mini-short",
+  "cat": "vestido",
+  "nome": "Mini short preto",
+  "z": 30,
+  "x": 415.0,
+  "y": 564.4,
+  "w": 220,
+  "h": 121
+ },
+ {
+  "id": "vestido-19-saia-longa",
+  "cat": "vestido",
+  "nome": "Saia longa",
+  "z": 30,
+  "x": 425.4,
+  "y": 560.0,
+  "w": 209,
+  "h": 460
+ },
+ {
+  "id": "vestido-20-sei-la-o-nome-nude",
+  "cat": "vestido",
+  "nome": "Body nude",
+  "z": 30,
+  "x": 431.0,
+  "y": 380.0,
+  "w": 208,
+  "h": 280
+ },
+ {
+  "id": "vestido-21-sei-la-o-nome",
+  "cat": "vestido",
+  "nome": "Body preto",
+  "z": 30,
+  "x": 431.0,
+  "y": 380.0,
+  "w": 208,
+  "h": 280
+ },
+ {
+  "id": "pernas-22-1",
+  "cat": "pernas",
+  "nome": "Meia-calça de renda",
+  "z": 10,
+  "x": 417.4,
+  "y": 576.4,
+  "w": 255,
+  "h": 531
+ },
+ {
+  "id": "pernas-23-2",
+  "cat": "pernas",
+  "nome": "Meiinhas nude",
+  "z": 10,
+  "x": 435.0,
+  "y": 936.6,
+  "w": 237,
+  "h": 168
+ },
+ {
+  "id": "pernas-24-3",
+  "cat": "pernas",
+  "nome": "Meiinhas abelha",
+  "z": 10,
+  "x": 435.0,
+  "y": 936.6,
+  "w": 237,
+  "h": 168
+ },
+ {
+  "id": "pernas-25-4",
+  "cat": "pernas",
+  "nome": "Meia-calça de estrelas",
+  "z": 10,
+  "x": 417.4,
+  "y": 576.4,
+  "w": 255,
+  "h": 531
+ },
+ {
+  "id": "pernas-26-5",
+  "cat": "pernas",
+  "nome": "Meia-calça cinza",
+  "z": 10,
+  "x": 416.8,
+  "y": 658.3,
+  "w": 256,
+  "h": 449
+ },
+ {
+  "id": "pernas-27-6",
+  "cat": "pernas",
+  "nome": "Meia-calça de onça",
+  "z": 10,
+  "x": 416.8,
+  "y": 658.3,
+  "w": 256,
+  "h": 449
+ },
+ {
+  "id": "pernas-28-7",
+  "cat": "pernas",
+  "nome": "Meia 7/8 de renda",
+  "z": 10,
+  "x": 416.8,
+  "y": 658.3,
+  "w": 256,
+  "h": 449
+ },
+ {
+  "id": "pernas-29-d",
+  "cat": "pernas",
+  "nome": "Polainas abelha",
+  "z": 11,
+  "x": 422.5,
+  "y": 841.4,
+  "w": 245,
+  "h": 167
+ },
+ {
+  "id": "pernas-30-illustration2",
+  "cat": "pernas",
+  "nome": "Liga amarela",
+  "z": 11,
+  "x": 540.0,
+  "y": 691.2,
+  "w": 100,
+  "h": 68
+ },
+ {
+  "id": "calcado-31-bota",
+  "cat": "calcado",
+  "nome": "Plataforma amarela",
+  "z": 40,
+  "x": 420.0,
+  "y": 904.7,
+  "w": 280,
+  "h": 201
+ },
+ {
+  "id": "calcado-32-chinelo",
+  "cat": "calcado",
+  "nome": "Chinelo",
+  "z": 40,
+  "x": 415.0,
+  "y": 1052.6,
+  "w": 290,
+  "h": 55
+ },
+ {
+  "id": "calcado-33-casaco",
+  "cat": "calcado",
+  "nome": "Tênis amarelo",
+  "z": 40,
+  "x": 420.0,
+  "y": 968.5,
+  "w": 280,
+  "h": 148
+ },
+ {
+  "id": "acessorios-34-1",
+  "cat": "acessorios",
+  "nome": "Cinto de correntes",
+  "z": 50,
+  "x": 440.0,
+  "y": 494.8,
+  "w": 180,
+  "h": 70
+ },
+ {
+  "id": "acessorios-35-2",
+  "cat": "acessorios",
+  "nome": "Gargantilha dourada",
+  "z": 50,
+  "x": 477.5,
+  "y": 286.7,
+  "w": 75,
+  "h": 67
+ },
+ {
+  "id": "acessorios-36-3",
+  "cat": "acessorios",
+  "nome": "Colares em camadas",
+  "z": 50,
+  "x": 440.0,
+  "y": 320.7,
+  "w": 190,
+  "h": 129
+ },
+ {
+  "id": "acessorios-37-4",
+  "cat": "acessorios",
+  "nome": "Corrente fininha",
+  "z": 50,
+  "x": 477.5,
+  "y": 300.6,
+  "w": 75,
+  "h": 54
+ },
+ {
+  "id": "acessorios-38-5",
+  "cat": "acessorios",
+  "nome": "Corrente cruzada",
+  "z": 50,
+  "x": 440.0,
+  "y": 350.7,
+  "w": 220,
+  "h": 199
+ },
+ {
+  "id": "acessorios-39-6",
+  "cat": "acessorios",
+  "nome": "Gargantilha de pérolas",
+  "z": 50,
+  "x": 475.0,
+  "y": 286.8,
+  "w": 80,
+  "h": 71
+ },
+ {
+  "id": "acessorios-40-7",
+  "cat": "acessorios",
+  "nome": "Gargantilha com coraçãozinho",
+  "z": 50,
+  "x": 475.0,
+  "y": 286.8,
+  "w": 80,
+  "h": 71
+ },
+ {
+  "id": "acessorios-41-8",
+  "cat": "acessorios",
+  "nome": "Colar de pérolas curto",
+  "z": 50,
+  "x": 457.5,
+  "y": 307.8,
+  "w": 115,
+  "h": 24
+ },
+ {
+  "id": "acessorios-42-9",
+  "cat": "acessorios",
+  "nome": "Colar de pérolas longo",
+  "z": 50,
+  "x": 452.5,
+  "y": 328.8,
+  "w": 145,
+  "h": 92
+ },
+ {
+  "id": "acessorios-43-10",
+  "cat": "acessorios",
+  "nome": "Brincos de pérola",
+  "z": 50,
+  "x": 452.5,
+  "y": 255.3,
+  "w": 20,
+  "h": 34,
+  "espelho": {
+   "x": 527.5,
+   "y": 255.5
+  }
+ },
+ {
+  "id": "acessorios-44-11",
+  "cat": "acessorios",
+  "nome": "Gargantilha tripla",
+  "z": 50,
+  "x": 465.0,
+  "y": 286.5,
+  "w": 100,
+  "h": 77
+ },
+ {
+  "id": "acessorios-45-12",
+  "cat": "acessorios",
+  "nome": "Brincos de bolinha",
+  "z": 50,
+  "x": 456.0,
+  "y": 270.7,
+  "w": 13,
+  "h": 14,
+  "espelho": {
+   "x": 531.0,
+   "y": 270.5
+  }
+ },
+ {
+  "id": "acessorios-46-illustration2",
+  "cat": "acessorios",
+  "nome": "Gargantilha de onça",
+  "z": 50,
+  "x": 457.5,
+  "y": 300.3,
+  "w": 115,
+  "h": 29
+ }
+]
