@@ -36,11 +36,12 @@ body{
 @media (min-width:700px){.game{border-radius:calc(var(--u)*36)}}
 
 /* ---------- palco ---------- */
-.palco{position:absolute;left:0;top:0;width:100%;height:54.35%;}
-.palco>img.fundo{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.palco{position:absolute;inset:0}
+.palco>img.fundo{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
+.palco>img.yaiza{position:absolute;left:0;top:0;width:100%;height:54.35%;display:block;pointer-events:none}
 .itens{position:absolute;inset:0}
-.itens img{position:absolute;display:block;pointer-events:none;opacity:0;visibility:hidden}
-.itens img.on{opacity:1;visibility:visible;animation:entra .22s ease-out}
+.itens img{position:absolute;display:none;pointer-events:none}
+.itens img.on{display:block;animation:entra .22s ease-out}
 @keyframes entra{from{opacity:0;transform:translateY(calc(var(--u)*-10)) scale(.97)}to{opacity:1;transform:none}}
 
 /* ---------- cabeçalho ---------- */
@@ -63,20 +64,21 @@ body{
 /* ---------- painel ---------- */
 .painel{
   --tab:#D8B0D8; --tab-b:#C03CC0; --pnl:#E6CBE6; --slot:#FBF1FB; --slot-b:#9B6FC0;
-  position:absolute;left:0;right:0;top:53.3%;bottom:0;
+  position:absolute;left:0;right:0;top:56.5%;bottom:0;
   background:var(--pnl);border-top:calc(var(--u)*7) solid var(--tab-b);
-  transition:background .25s;
+  transition:background .25s, transform .32s cubic-bezier(.3,.8,.3,1);
   z-index:6;
 }
-.abas{position:absolute;left:0;right:0;top:calc(var(--u)*-114);height:calc(var(--u)*114);display:flex;gap:calc(var(--u)*6);padding:0 calc(var(--u)*10)}
+.abas{position:absolute;left:0;right:0;top:calc(var(--u)*-114);height:calc(var(--u)*114);display:flex;gap:calc(var(--u)*5);padding:0 calc(var(--u)*8)}
+.game.baixo .painel{transform:translateY(calc(100% - var(--u)*18))}
 .aba{
-  flex:1;border:calc(var(--u)*6) solid var(--b);border-bottom:0;border-radius:calc(var(--u)*26) calc(var(--u)*26) 0 0;
+  flex:1;min-width:0;border:calc(var(--u)*6) solid var(--b);border-bottom:0;border-radius:calc(var(--u)*26) calc(var(--u)*26) 0 0;
   background:var(--c);cursor:pointer;margin-top:calc(var(--u)*22);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2);
-  font:600 calc(var(--u)*24)/1 var(--font);color:var(--plum);padding:0 0 calc(var(--u)*14);
+  font:600 calc(var(--u)*24)/1 var(--font);color:var(--plum);padding:0;
   transition:margin-top .15s, filter .15s;filter:saturate(.8) brightness(.98);
 }
-.aba img{width:calc(var(--u)*56);height:calc(var(--u)*56);object-fit:contain;display:block}
+.aba img{width:calc(var(--u)*62);height:calc(var(--u)*62);object-fit:contain;display:block}
 .aba[aria-selected="true"]{margin-top:0;filter:none;height:calc(var(--u)*126);align-self:flex-end;box-shadow:0 calc(var(--u)*8) 0 0 var(--c)}
 .aba:focus-visible,.slot:focus-visible,.pg button:focus-visible,.acoes button:focus-visible{outline:calc(var(--u)*6) solid var(--plum);outline-offset:calc(var(--u)*3)}
 
@@ -120,7 +122,7 @@ body{
 <main class="game" id="game">
   <section class="palco" id="palco" aria-label="Yaiza">
     <img class="fundo" src="assets/cenario.webp" alt="">
-    <img class="fundo" src="assets/yaiza.webp" alt="Yaiza, de pé no quarto, com as mãos para cima">
+    <img class="yaiza" src="assets/yaiza.webp" alt="Yaiza, de pé no quarto, com as mãos para cima">
     <div class="itens" id="itens"></div>
   </section>
 
@@ -130,6 +132,7 @@ body{
       <button type="button" id="btnSurpresa">Surpresa</button>
       <button type="button" id="btnLimpar">Tirar tudo</button>
       <button type="button" id="btnFoto">Tirar foto</button>
+      <button type="button" id="btnMenu" aria-expanded="true">Baixar menu</button>
     </div>
   </header>
 
@@ -146,34 +149,35 @@ body{
 </main>
 
 <script>
-const ITENS = [{"id":"camisas-00-gustavo","cat":"camisas","nome":"Camisetão","z":20,"x":420.8,"y":312.5,"w":208,"h":310},{"id":"camisas-01-illustration2","cat":"camisas","nome":"Faixinha branca","z":20,"x":460.0,"y":372.1,"w":180,"h":76},{"id":"camisas-02-abelha","cat":"camisas","nome":"Listradinho abelha","z":20,"x":405.0,"y":310.7,"w":270,"h":279},{"id":"camisas-03-body","cat":"camisas","nome":"Body vermelho","z":20,"x":447.6,"y":315.0,"w":155,"h":320},{"id":"camisas-04-cropped","cat":"camisas","nome":"Cropped amarelo","z":20,"x":445.0,"y":327.8,"w":210,"h":184},{"id":"camisas-05-onca","cat":"camisas","nome":"Body de onça","z":20,"x":446.5,"y":315.0,"w":157,"h":320},{"id":"camisas-06-renda","cat":"camisas","nome":"Corselet de renda","z":20,"x":432.5,"y":336.5,"w":235,"h":207},{"id":"camisas-07-sutia","cat":"camisas","nome":"Sutiã amarelo","z":20,"x":450.0,"y":294.0,"w":200,"h":192},{"id":"camisas-08-1","cat":"camisas","nome":"Jaqueta militar","z":35,"x":375.0,"y":321.4,"w":300,"h":187},{"id":"vestido-09-bermudao","cat":"vestido","nome":"Bermudão abacaxi","z":30,"x":403.3,"y":527.5,"w":253,"h":330},{"id":"vestido-10-casacao","cat":"vestido","nome":"Casacão militar","z":35,"x":330.0,"y":294.4,"w":390,"h":241},{"id":"vestido-11-illustration2","cat":"vestido","nome":"Biquíni amarelo","z":30,"x":452.5,"y":554.3,"w":135,"h":91},{"id":"vestido-12-calcao","cat":"vestido","nome":"Regatão","z":30,"x":439.3,"y":310.0,"w":191,"h":330},{"id":"vestido-13-corrente","cat":"vestido","nome":"Correntes douradas","z":30,"x":452.9,"y":320.0,"w":154,"h":300},{"id":"vestido-14-jardineira-alta","cat":"vestido","nome":"Jardineira","z":30,"x":423.7,"y":320.0,"w":213,"h":325},{"id":"vestido-15-jardineira-baixada","cat":"vestido","nome":"Jardineira baixada","z":30,"x":385.0,"y":497.7,"w":280,"h":205},{"id":"vestido-16-mini-saia","cat":"vestido","nome":"Mini saia","z":30,"x":405.0,"y":568.5,"w":240,"h":98},{"id":"vestido-17-mini-short-amarelo","cat":"vestido","nome":"Mini short amarelo","z":30,"x":415.0,"y":564.4,"w":220,"h":121},{"id":"vestido-18-mini-short","cat":"vestido","nome":"Mini short preto","z":30,"x":415.0,"y":564.4,"w":220,"h":121},{"id":"vestido-19-saia-longa","cat":"vestido","nome":"Saia longa","z":30,"x":425.4,"y":560.0,"w":209,"h":460},{"id":"vestido-20-sei-la-o-nome-nude","cat":"vestido","nome":"Body nude","z":30,"x":431.0,"y":380.0,"w":208,"h":280},{"id":"vestido-21-sei-la-o-nome","cat":"vestido","nome":"Body preto","z":30,"x":431.0,"y":380.0,"w":208,"h":280},{"id":"pernas-22-1","cat":"pernas","nome":"Meia-calça de renda","z":10,"x":417.4,"y":576.4,"w":255,"h":531},{"id":"pernas-23-2","cat":"pernas","nome":"Meiinhas nude","z":10,"x":435.0,"y":936.6,"w":237,"h":168},{"id":"pernas-24-3","cat":"pernas","nome":"Meiinhas abelha","z":10,"x":435.0,"y":936.6,"w":237,"h":168},{"id":"pernas-25-4","cat":"pernas","nome":"Meia-calça de estrelas","z":10,"x":417.4,"y":576.4,"w":255,"h":531},{"id":"pernas-26-5","cat":"pernas","nome":"Meia-calça cinza","z":10,"x":416.8,"y":658.3,"w":256,"h":449},{"id":"pernas-27-6","cat":"pernas","nome":"Meia-calça de onça","z":10,"x":416.8,"y":658.3,"w":256,"h":449},{"id":"pernas-28-7","cat":"pernas","nome":"Meia 7/8 de renda","z":10,"x":416.8,"y":658.3,"w":256,"h":449},{"id":"pernas-29-d","cat":"pernas","nome":"Polainas abelha","z":11,"x":422.5,"y":841.4,"w":245,"h":167},{"id":"pernas-30-illustration2","cat":"pernas","nome":"Liga amarela","z":11,"x":540.0,"y":691.2,"w":100,"h":68},{"id":"calcado-31-bota","cat":"calcado","nome":"Plataforma amarela","z":40,"x":420.0,"y":904.7,"w":280,"h":201},{"id":"calcado-32-chinelo","cat":"calcado","nome":"Chinelo","z":40,"x":415.0,"y":1052.6,"w":290,"h":55},{"id":"calcado-33-casaco","cat":"calcado","nome":"Tênis amarelo","z":40,"x":420.0,"y":968.5,"w":280,"h":148},{"id":"acessorios-34-1","cat":"acessorios","nome":"Cinto de correntes","z":50,"x":440.0,"y":494.8,"w":180,"h":70},{"id":"acessorios-35-2","cat":"acessorios","nome":"Gargantilha dourada","z":50,"x":477.5,"y":286.7,"w":75,"h":67},{"id":"acessorios-36-3","cat":"acessorios","nome":"Colares em camadas","z":50,"x":440.0,"y":320.7,"w":190,"h":129},{"id":"acessorios-37-4","cat":"acessorios","nome":"Corrente fininha","z":50,"x":477.5,"y":300.6,"w":75,"h":54},{"id":"acessorios-38-5","cat":"acessorios","nome":"Corrente cruzada","z":50,"x":440.0,"y":350.7,"w":220,"h":199},{"id":"acessorios-39-6","cat":"acessorios","nome":"Gargantilha de pérolas","z":50,"x":475.0,"y":286.8,"w":80,"h":71},{"id":"acessorios-40-7","cat":"acessorios","nome":"Gargantilha com coraçãozinho","z":50,"x":475.0,"y":286.8,"w":80,"h":71},{"id":"acessorios-41-8","cat":"acessorios","nome":"Colar de pérolas curto","z":50,"x":457.5,"y":307.8,"w":115,"h":24},{"id":"acessorios-42-9","cat":"acessorios","nome":"Colar de pérolas longo","z":50,"x":452.5,"y":328.8,"w":145,"h":92},{"id":"acessorios-43-10","cat":"acessorios","nome":"Brincos de pérola","z":50,"x":452.5,"y":255.3,"w":20,"h":34,"espelho":{"x":527.5,"y":255.5}},{"id":"acessorios-44-11","cat":"acessorios","nome":"Gargantilha tripla","z":50,"x":465.0,"y":286.5,"w":100,"h":77},{"id":"acessorios-45-12","cat":"acessorios","nome":"Brincos de bolinha","z":50,"x":456.0,"y":270.7,"w":13,"h":14,"espelho":{"x":531.0,"y":270.5}},{"id":"acessorios-46-illustration2","cat":"acessorios","nome":"Gargantilha de onça","z":50,"x":457.5,"y":300.3,"w":115,"h":29}];
+const ITENS = [{"id":"tops-camisetao","tab":"tops","slot":"top","nome":"Camisetão","z":26,"x":422.5,"y":322.5,"w":205,"h":305},{"id":"tops-faixinha-branca","tab":"tops","slot":"top","nome":"Faixinha branca","z":26,"x":477.0,"y":375.0,"w":180,"h":76},{"id":"tops-listradinho-abelha","tab":"tops","slot":"top","nome":"Listradinho abelha","z":26,"x":405.0,"y":310.5,"w":270,"h":279},{"id":"tops-cropped-amarelo","tab":"tops","slot":"top","nome":"Cropped amarelo","z":26,"x":481.0,"y":333.0,"w":170,"h":149},{"id":"tops-corselet-de-renda","tab":"tops","slot":"top","nome":"Corselet de renda","z":26,"x":445.0,"y":336.5,"w":235,"h":207},{"id":"tops-sutia-amarelo","tab":"tops","slot":"top","nome":"Sutiã amarelo","z":26,"x":467.0,"y":284.0,"w":200,"h":192},{"id":"tops-regatao","tab":"tops","slot":"top","nome":"Regatão","z":26,"x":447.5,"y":312.5,"w":180,"h":310},{"id":"tops-correntes-douradas","tab":"tops","slot":"top","nome":"Correntes douradas","z":26,"x":453.0,"y":320.0,"w":154,"h":300},{"id":"tops-jaqueta-militar","tab":"tops","slot":"jaqueta","nome":"Jaqueta militar","z":30,"x":375.0,"y":321.5,"w":300,"h":187},{"id":"tops-casacao-militar","tab":"tops","slot":"jaqueta","nome":"Casacão militar","z":30,"x":330.0,"y":294.5,"w":390,"h":241},{"id":"baixo-bermudao-abacaxi","tab":"baixo","slot":"baixo","nome":"Bermudão abacaxi","z":22,"x":403.5,"y":527.5,"w":253,"h":330},{"id":"baixo-biquini-amarelo","tab":"baixo","slot":"baixo","nome":"Biquíni amarelo","z":22,"x":452.5,"y":554.5,"w":135,"h":91},{"id":"baixo-jardineira-baixada","tab":"baixo","slot":"baixo","nome":"Jardineira baixada","z":22,"x":385.0,"y":497.5,"w":280,"h":205},{"id":"baixo-mini-saia","tab":"baixo","slot":"baixo","nome":"Mini saia","z":22,"x":405.0,"y":568.5,"w":240,"h":98},{"id":"baixo-mini-short-amarelo","tab":"baixo","slot":"baixo","nome":"Mini short amarelo","z":22,"x":415.0,"y":564.5,"w":220,"h":121},{"id":"baixo-mini-short-preto","tab":"baixo","slot":"baixo","nome":"Mini short preto","z":22,"x":415.0,"y":564.5,"w":220,"h":121},{"id":"baixo-saia-longa","tab":"baixo","slot":"baixo","nome":"Saia longa","z":22,"x":425.5,"y":560.0,"w":209,"h":460},{"id":"inteiros-body-vermelho","tab":"inteiros","slot":"inteiro","nome":"Body vermelho","z":20,"x":435.0,"y":310.0,"w":185,"h":325},{"id":"inteiros-body-de-onca","tab":"inteiros","slot":"inteiro","nome":"Body de onça","z":20,"x":442.5,"y":310.0,"w":190,"h":325},{"id":"inteiros-body-nude","tab":"inteiros","slot":"inteiro","nome":"Body nude","z":20,"x":425.0,"y":362.5,"w":200,"h":285},{"id":"inteiros-body-preto","tab":"inteiros","slot":"inteiro","nome":"Body preto","z":20,"x":425.0,"y":362.5,"w":200,"h":285},{"id":"inteiros-jardineira","tab":"inteiros","slot":"inteiro","nome":"Jardineira","z":20,"x":423.5,"y":320.0,"w":213,"h":325},{"id":"meias-meia-calca-de-renda","tab":"meias","slot":"meia","nome":"Meia-calça de renda","z":10,"x":412.7,"y":510.5,"w":288,"h":599},{"id":"meias-meiinhas-nude","tab":"meias","slot":"meia","nome":"Meiinhas nude","z":10,"x":432.6,"y":916.6,"w":267,"h":189},{"id":"meias-meiinhas-abelha","tab":"meias","slot":"meia","nome":"Meiinhas abelha","z":10,"x":432.6,"y":916.6,"w":267,"h":189},{"id":"meias-meia-calca-de-estrelas","tab":"meias","slot":"meia","nome":"Meia-calça de estrelas","z":10,"x":412.7,"y":510.5,"w":288,"h":599},{"id":"meias-meia-calca-cinza","tab":"meias","slot":"meia","nome":"Meia-calça cinza","z":10,"x":412.1,"y":602.9,"w":288,"h":507},{"id":"meias-meia-calca-de-onca","tab":"meias","slot":"meia","nome":"Meia-calça de onça","z":10,"x":412.1,"y":602.9,"w":288,"h":507},{"id":"meias-meia-7-8-de-renda","tab":"meias","slot":"meia","nome":"Meia 7/8 de renda","z":10,"x":412.1,"y":602.9,"w":288,"h":507},{"id":"meias-polainas-abelha","tab":"meias","slot":"meia","nome":"Polainas abelha","z":11,"x":433.5,"y":841.5,"w":245,"h":167},{"id":"meias-liga-amarela","tab":"meias","slot":"meia","nome":"Liga amarela","z":11,"x":540.0,"y":691.0,"w":100,"h":68},{"id":"sapatos-plataforma-amarela","tab":"sapatos","slot":"sapato","nome":"Plataforma amarela","z":40,"x":420.0,"y":904.5,"w":280,"h":201},{"id":"sapatos-chinelo","tab":"sapatos","slot":"sapato","nome":"Chinelo","z":40,"x":415.0,"y":1052.5,"w":290,"h":55},{"id":"sapatos-tenis-amarelo","tab":"sapatos","slot":"sapato","nome":"Tênis amarelo","z":40,"x":420.0,"y":968.5,"w":280,"h":148},{"id":"joias-cinto-de-correntes","tab":"joias","slot":"cinto","nome":"Cinto de correntes","z":50,"x":440.0,"y":495.0,"w":180,"h":70},{"id":"joias-gargantilha-dourada","tab":"joias","slot":"colar","nome":"Gargantilha dourada","z":50,"x":477.5,"y":286.5,"w":75,"h":67},{"id":"joias-colares-em-camadas","tab":"joias","slot":"colar","nome":"Colares em camadas","z":50,"x":440.0,"y":320.5,"w":190,"h":129},{"id":"joias-corrente-fininha","tab":"joias","slot":"colar","nome":"Corrente fininha","z":50,"x":477.5,"y":300.5,"w":75,"h":54},{"id":"joias-corrente-cruzada","tab":"joias","slot":"colar","nome":"Corrente cruzada","z":50,"x":440.0,"y":350.5,"w":220,"h":199},{"id":"joias-gargantilha-de-perolas","tab":"joias","slot":"colar","nome":"Gargantilha de pérolas","z":50,"x":475.0,"y":287.0,"w":80,"h":71},{"id":"joias-gargantilha-com-coracaozinho","tab":"joias","slot":"colar","nome":"Gargantilha com coraçãozinho","z":50,"x":475.0,"y":287.0,"w":80,"h":71},{"id":"joias-colar-de-perolas-curto","tab":"joias","slot":"colar","nome":"Colar de pérolas curto","z":50,"x":457.5,"y":308.0,"w":115,"h":24},{"id":"joias-colar-de-perolas-longo","tab":"joias","slot":"colar","nome":"Colar de pérolas longo","z":50,"x":452.5,"y":329.0,"w":145,"h":92},{"id":"joias-brincos-de-perola","tab":"joias","slot":"brinco","nome":"Brincos de pérola","z":50,"x":452.5,"y":255.5,"w":20,"h":34,"espelho":{"x":527.5,"y":255.5}},{"id":"joias-gargantilha-tripla","tab":"joias","slot":"colar","nome":"Gargantilha tripla","z":50,"x":465.0,"y":286.5,"w":100,"h":77},{"id":"joias-brincos-de-bolinha","tab":"joias","slot":"brinco","nome":"Brincos de bolinha","z":50,"x":456.0,"y":270.5,"w":13,"h":14,"espelho":{"x":531.0,"y":270.5}},{"id":"joias-gargantilha-de-onca","tab":"joias","slot":"colar","nome":"Gargantilha de onça","z":50,"x":457.5,"y":300.5,"w":115,"h":29}];
 
-const CATS = [
-  {id:'camisas',   nome:'Tops',     multi:false, icone:'camisas-07-sutia',        cor:{tab:'#D8B0D8',b:'#C03CC0',pnl:'#E6CBE6',slot:'#FBF1FB',sb:'#9B6FC0'}},
-  {id:'vestido',   nome:'Peças',    multi:false, icone:'vestido-16-mini-saia',    cor:{tab:'#B8DCB8',b:'#4BAF4B',pnl:'#CDE8CD',slot:'#F2FAF2',sb:'#5FAF74'}},
-  {id:'pernas',    nome:'Meias',    multi:false, icone:'pernas-22-1',             cor:{tab:'#B0D4D8',b:'#2A9AA8',pnl:'#C8E3E6',slot:'#F0FAFB',sb:'#4FAAB6'}},
-  {id:'calcado',   nome:'Sapatos',  multi:false, icone:'calcado-31-bota',         cor:{tab:'#FFF47A',b:'#C08A10',pnl:'#FFF7A0',slot:'#FFFDE2',sb:'#D9A81E'}},
-  {id:'acessorios',nome:'Joias',    multi:true,  icone:'acessorios-42-9',         cor:{tab:'#B0B0D8',b:'#3A3AA8',pnl:'#CACAE8',slot:'#F3F3FC',sb:'#6E6EC0'}},
+const TABS = [
+  {id:'tops',     nome:'Tops',     icone:'tops-sutia-amarelo',            cor:{tab:'#D8B0D8',b:'#C03CC0',pnl:'#E6CBE6',slot:'#FBF1FB',sb:'#9B6FC0'}},
+  {id:'baixo',    nome:'Baixo',    icone:'baixo-mini-saia',               cor:{tab:'#B8DCB8',b:'#4BAF4B',pnl:'#CDE8CD',slot:'#F2FAF2',sb:'#5FAF74'}},
+  {id:'inteiros', nome:'Inteiros', icone:'inteiros-body-vermelho',        cor:{tab:'#F2C4C4',b:'#D2504F',pnl:'#F6D8D8',slot:'#FFF4F4',sb:'#D98080'}},
+  {id:'meias',    nome:'Meias',    icone:'meias-meia-calca-de-renda',     cor:{tab:'#B0D4D8',b:'#2A9AA8',pnl:'#C8E3E6',slot:'#F0FAFB',sb:'#4FAAB6'}},
+  {id:'sapatos',  nome:'Sapatos',  icone:'sapatos-plataforma-amarela',    cor:{tab:'#FFF47A',b:'#C08A10',pnl:'#FFF7A0',slot:'#FFFDE2',sb:'#D9A81E'}},
+  {id:'joias',    nome:'Joias',    icone:'joias-colar-de-perolas-longo',  cor:{tab:'#B0B0D8',b:'#3A3AA8',pnl:'#CACAE8',slot:'#F3F3FC',sb:'#6E6EC0'}},
 ];
 const POR_PAGINA = 6;
-const CHAVE = 'closetinho-yaiza-v1';
 const porId = Object.fromEntries(ITENS.map(i=>[i.id,i]));
 const $ = s => document.querySelector(s);
 const W = 1104, H = 2208;
 
-const estado = { sel:{camisas:null,vestido:null,pernas:null,calcado:null,acessorios:[]}, aba:'camisas', pag:{} };
-CATS.forEach(c=>estado.pag[c.id]=0);
+/* Uma peça por tipo (slot). Peça "inteira" tira a de cima e a de baixo, e vice-versa. */
+const estado = { sel:{}, aba:'tops', pag:{} };
+TABS.forEach(c=>estado.pag[c.id]=0);
+try{ localStorage.removeItem('closetinho-yaiza-v1'); }catch(e){}   // sempre começa zerado
 
 /* ---------- palco ---------- */
 const camada = $('#itens');
 const imgs = {};
-const ALTURA_PALCO = 1200; // px do cenário no sistema 1104x2208
 ITENS.forEach(it=>{
   const mk = (pos, flip)=>{
     const im = new Image();
     im.src = `assets/itens/${it.id}.webp`; im.alt=''; im.decoding='async';
     im.style.left = (pos.x/W*100)+'%';
-    im.style.top = (pos.y/ALTURA_PALCO*100)+'%';
+    im.style.top = (pos.y/H*100)+'%';
     im.style.width = (it.w/W*100)+'%';
     im.style.zIndex = it.z;
     if(flip) im.style.transform='scaleX(-1)';
@@ -183,35 +187,30 @@ ITENS.forEach(it=>{
   if(it.espelho) lista.push(mk(it.espelho,true));
   imgs[it.id]=lista;
 });
-
-function selecionados(){
-  const s=estado.sel; return [s.camisas,s.vestido,s.pernas,s.calcado,...s.acessorios].filter(Boolean);
-}
+function selecionados(){ return Object.values(estado.sel).filter(Boolean); }
 function pintaPalco(){
   const on = new Set(selecionados());
   ITENS.forEach(it=>imgs[it.id].forEach(im=>{
-    const liga = on.has(it.id);
-    if(liga && !im.classList.contains('on')){ im.classList.add('on'); }
-    if(!liga) im.classList.remove('on');
+    im.classList.toggle('on', on.has(it.id));
   }));
 }
 
 /* ---------- painel ---------- */
-const abas = $('#abas'), grade = $('#grade'), painel = $('#painel');
-CATS.forEach(c=>{
+const abas = $('#abas'), grade = $('#grade'), painel = $('#painel'), game = $('#game');
+TABS.forEach(c=>{
   const b = document.createElement('button');
   b.type='button'; b.className='aba'; b.role='tab'; b.dataset.id=c.id;
   b.style.setProperty('--c',c.cor.tab); b.style.setProperty('--b',c.cor.b);
   b.innerHTML = `<img src="assets/thumbs/${c.icone}.webp" alt=""><span>${c.nome}</span>`;
-  b.addEventListener('click',()=>{estado.aba=c.id;pintaPainel();salva();});
+  b.addEventListener('click',()=>{ estado.aba=c.id; abreMenu(); pintaPainel(); });
   abas.appendChild(b);
 });
 
-function itensDaAba(){ return ITENS.filter(i=>i.cat===estado.aba); }
-function estaOn(id){ const s=estado.sel[estado.aba]; return Array.isArray(s)? s.includes(id) : s===id; }
+function itensDaAba(){ return ITENS.filter(i=>i.tab===estado.aba); }
+function estaOn(it){ return estado.sel[it.slot]===it.id; }
 
 function pintaPainel(){
-  const c = CATS.find(x=>x.id===estado.aba);
+  const c = TABS.find(x=>x.id===estado.aba);
   const k = c.cor;
   painel.style.setProperty('--tab',k.tab); painel.style.setProperty('--tab-b',k.b);
   painel.style.setProperty('--pnl',k.pnl); painel.style.setProperty('--slot',k.slot); painel.style.setProperty('--slot-b',k.sb);
@@ -226,7 +225,7 @@ function pintaPainel(){
     const b = document.createElement('button'); b.type='button';
     if(!it){ b.className='slot vazio'; b.tabIndex=-1; b.setAttribute('aria-hidden','true'); grade.appendChild(b); continue; }
     b.className='slot'; b.title=it.nome; b.setAttribute('aria-label',it.nome);
-    b.setAttribute('aria-pressed',estaOn(it.id));
+    b.setAttribute('aria-pressed',estaOn(it));
     b.innerHTML=`<img src="assets/thumbs/${it.id}.webp" alt="">`;
     b.addEventListener('click',()=>alterna(it));
     b.addEventListener('pointerenter',()=>$('#nome').textContent=it.nome);
@@ -238,46 +237,60 @@ function pintaPainel(){
   legenda();
 }
 function legenda(){
-  const s = estado.sel[estado.aba];
-  const ids = Array.isArray(s)? s : (s?[s]:[]);
-  $('#nome').innerHTML = ids.length ? (ids.length>1? `${ids.length} joias` : porId[ids[0]].nome) : '&nbsp;';
+  const nomes = itensDaAba().filter(estaOn).map(i=>i.nome);
+  $('#nome').innerHTML = nomes.length ? nomes.join(' + ') : '&nbsp;';
 }
 function alterna(it){
-  const s = estado.sel;
-  if(it.cat==='acessorios'){
-    const i = s.acessorios.indexOf(it.id);
-    if(i>=0) s.acessorios.splice(i,1); else s.acessorios.push(it.id);
-  } else {
-    s[it.cat] = s[it.cat]===it.id ? null : it.id;
+  const s = estado.sel; let tirou=[];
+  if(s[it.slot]===it.id){ delete s[it.slot]; }
+  else{
+    s[it.slot] = it.id;
+    const limpa = lista => lista.forEach(sl=>{ if(s[sl]){ tirou.push(porId[s[sl]].nome); delete s[sl]; } });
+    if(it.slot==='inteiro') limpa(['top','baixo']);
+    if(it.slot==='top' || it.slot==='baixo') limpa(['inteiro']);
   }
-  pintaPalco(); pintaPainel(); salva();
+  pintaPalco(); pintaPainel();
+  if(tirou.length) aviso(`Tirei ${tirou.join(' e ')} para vestir essa peça.`);
 }
 $('#ant').addEventListener('click',()=>{estado.pag[estado.aba]--;pintaPainel();});
 $('#prox').addEventListener('click',()=>{estado.pag[estado.aba]++;pintaPainel();});
 
+/* ---------- menu que abaixa ---------- */
+function setMenu(baixo){
+  game.classList.toggle('baixo',baixo);
+  const b=$('#btnMenu'); b.textContent = baixo ? 'Subir menu' : 'Baixar menu'; b.setAttribute('aria-expanded',!baixo);
+}
+function abreMenu(){ setMenu(false); }
+$('#btnMenu').addEventListener('click',()=>setMenu(!game.classList.contains('baixo')));
+
 /* ---------- botões ---------- */
 let tAviso;
-function aviso(t){ const a=$('#aviso'); a.textContent=t; a.classList.add('on'); clearTimeout(tAviso); tAviso=setTimeout(()=>a.classList.remove('on'),2400); }
+function aviso(t){ const a=$('#aviso'); a.textContent=t; a.classList.add('on'); clearTimeout(tAviso); tAviso=setTimeout(()=>a.classList.remove('on'),2600); }
 
-$('#btnLimpar').addEventListener('click',()=>{
-  estado.sel={camisas:null,vestido:null,pernas:null,calcado:null,acessorios:[]};
-  pintaPalco(); pintaPainel(); salva();
-});
+$('#btnLimpar').addEventListener('click',()=>{ estado.sel={}; pintaPalco(); pintaPainel(); });
 $('#btnSurpresa').addEventListener('click',()=>{
-  const pick = (cat,chance)=>{ const l=ITENS.filter(i=>i.cat===cat); return Math.random()<chance? l[Math.floor(Math.random()*l.length)].id : null; };
-  const s = {camisas:pick('camisas',.85), vestido:pick('vestido',.7), pernas:pick('pernas',.55), calcado:pick('calcado',.9), acessorios:[]};
-  const jo = ITENS.filter(i=>i.cat==='acessorios').sort(()=>Math.random()-.5).slice(0,Math.floor(Math.random()*3));
-  s.acessorios = jo.map(i=>i.id);
-  estado.sel = s; pintaPalco(); pintaPainel(); salva();
+  const um = (tab,slot)=>{ const l=ITENS.filter(i=>i.tab===tab&&i.slot===slot); return l[Math.floor(Math.random()*l.length)].id; };
+  const chance = p => Math.random()<p;
+  const s = {};
+  if(chance(.3)){ s.inteiro = um('inteiros','inteiro'); }
+  else{ s.top = um('tops','top'); if(chance(.9)) s.baixo = um('baixo','baixo'); }
+  if(chance(.25)) s.jaqueta = um('tops','jaqueta');
+  if(chance(.5)) s.meia = um('meias','meia');
+  if(chance(.9)) s.sapato = um('sapatos','sapato');
+  if(chance(.6)) s.colar = um('joias','colar');
+  if(chance(.35)) s.brinco = um('joias','brinco');
+  if(chance(.2)) s.cinto = um('joias','cinto');
+  estado.sel = s; pintaPalco(); pintaPainel();
   aviso('Look surpresa pronto!');
 });
 $('#btnFoto').addEventListener('click', async ()=>{
   try{
-    const cv = document.createElement('canvas'); cv.width=W; cv.height=ALTURA_PALCO;
+    const AL = 1250;
+    const cv = document.createElement('canvas'); cv.width=W; cv.height=AL;
     const g = cv.getContext('2d');
     const carrega = src => new Promise((ok,err)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=err;i.src=src;});
-    g.drawImage(await carrega('assets/cenario.webp'),0,0,W,ALTURA_PALCO);
-    g.drawImage(await carrega('assets/yaiza.webp'),0,0,W,ALTURA_PALCO);
+    g.drawImage(await carrega('assets/cenario.webp'),0,0,W,H);
+    g.drawImage(await carrega('assets/yaiza.webp'),0,0,W,1200);
     const on = selecionados().map(id=>porId[id]).sort((a,b)=>a.z-b.z);
     for(const it of on){
       const im = await carrega(`assets/itens/${it.id}.webp`);
@@ -297,17 +310,7 @@ $('#btnFoto').addEventListener('click', async ()=>{
   }
 });
 
-/* ---------- salvar o último look ---------- */
-function salva(){ try{ localStorage.setItem(CHAVE,JSON.stringify({sel:estado.sel,aba:estado.aba})); }catch(e){} }
-function carrega(){
-  try{
-    const d = JSON.parse(localStorage.getItem(CHAVE)||'null'); if(!d) return;
-    const ok = id=>porId[id]?id:null;
-    estado.sel = {camisas:ok(d.sel.camisas),vestido:ok(d.sel.vestido),pernas:ok(d.sel.pernas),calcado:ok(d.sel.calcado),acessorios:(d.sel.acessorios||[]).filter(ok)};
-    if(CATS.some(c=>c.id===d.aba)) estado.aba=d.aba;
-  }catch(e){}
-}
-carrega(); pintaPalco(); pintaPainel();
+pintaPalco(); pintaPainel();
 </script>
 </body>
 </html>

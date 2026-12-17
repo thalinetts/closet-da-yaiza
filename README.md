@@ -14,29 +14,35 @@ Feito para abrir direto no navegador, no celular ou no computador, sem instalar 
 
 ## Sobre o jogo
 
-O Closetinho da Yaiza é um jogo de vestir em que você monta o visual da personagem Yaiza dentro do quarto dela. São 47 peças desenhadas à mão, divididas em cinco categorias, e dá para combinar tudo do jeito que quiser.
+O Closetinho da Yaiza é um jogo de vestir em que você monta o visual da personagem Yaiza dentro do quarto dela. São 47 peças desenhadas à mão, divididas em seis abas, e dá para combinar tudo do jeito que quiser.
+
+Cada pessoa que abre o jogo começa com a Yaiza sem roupa: nada fica salvo entre uma visita e outra.
 
 ## Como jogar
 
-1. Toque numa das **abas** embaixo para escolher a categoria.
+1. Toque numa das **abas** para escolher a categoria.
 2. Toque numa **peça** para vestir. Toque de novo para tirar.
 3. Use as **setas** para passar de página quando a categoria tiver mais de 6 peças.
-4. Monte o look e toque em **Tirar foto** para salvar a imagem.
+4. Toque em **Baixar menu** para ver a Yaiza inteira sem o menu na frente, e em **Subir menu** para voltar.
+5. Monte o look e toque em **Tirar foto** para salvar a imagem.
 
-| Aba | O que tem | Quantas por vez |
-|---|---|---|
-| Tops | Camisetas, bodies, cropped, sutiãs, corselet, jaqueta | 1 |
-| Peças | Saias, shorts, jardineiras, bermudão, bodies, casacão | 1 |
-| Meias | Meias-calças, meiinhas, 7/8, polainas, liga | 1 |
-| Sapatos | Plataforma, chinelo, tênis | 1 |
-| Joias | Colares, gargantilhas, correntes, cinto, brincos | várias |
+| Aba | O que tem |
+|---|---|
+| Tops | Camisetas, cropped, sutiã, corselet, regatão, correntes e as jaquetas |
+| Baixo | Saias, shorts, bermudão, biquíni e jardineira baixada |
+| Inteiros | Bodies e jardineira (peças que cobrem em cima e embaixo) |
+| Meias | Meias-calças, meiinhas, 7/8, polainas e liga |
+| Sapatos | Plataforma, chinelo e tênis |
+| Joias | Colares, gargantilhas, correntes, cinto e brincos |
+
+### Uma peça de cada tipo
+Só dá para usar **uma peça por tipo**: uma de cima, uma de baixo, uma meia, um sapato, um colar, um brinco, um cinto e uma jaqueta (a jaqueta pode ir por cima da peça de cima). Ao escolher uma peça **inteira**, o jogo tira a de cima e a de baixo, e escolher uma de cima ou de baixo tira a inteira. Quando isso acontece, aparece um aviso na tela.
 
 ### Botões do topo
 - **Surpresa**: monta um look aleatório.
 - **Tirar tudo**: deixa a Yaiza sem roupa de novo.
 - **Tirar foto**: baixa o look em PNG (no celular, abre o menu de compartilhar).
-
-O último look fica salvo no navegador e aparece de novo quando você voltar.
+- **Baixar menu / Subir menu**: esconde ou mostra o painel de peças.
 
 ## Estrutura do repositório
 
@@ -56,8 +62,8 @@ closetinho-da-yaiza/
 ## Como funciona por dentro
 
 - É uma página única em HTML, CSS e JavaScript puro, sem bibliotecas e sem etapa de build.
-- O palco tem a proporção de 1104 × 2208. Cada roupa é uma imagem transparente colocada por cima da Yaiza em uma posição fixa, e a ordem das camadas é definida pelo campo `z` (meias, tops, peças, sapatos e joias, nessa ordem).
-- A lista de peças fica na constante `ITENS` dentro do `index.html`. Cada peça tem `id`, `cat` (categoria), `nome`, `z` (camada), `x` e `y` (posição) e `w` e `h` (tamanho), tudo em pixels do palco.
+- O palco tem a proporção de 1104 × 2208. Cada roupa é uma imagem transparente colocada por cima da Yaiza em uma posição fixa, e a ordem das camadas é definida pelo campo `z`.
+- A lista de peças fica na constante `ITENS` dentro do `index.html`. Cada peça tem `id`, `tab` (aba), `slot` (tipo), `nome`, `z` (camada), `x` e `y` (posição) e `w` e `h` (tamanho), tudo em pixels do palco.
 
 ### Ajustar a posição de uma roupa
 Procure a peça pelo `nome` na constante `ITENS` e mude `x` e `y` (posição) ou `w` e `h` (tamanho). Recarregue a página para ver o resultado.
@@ -65,7 +71,7 @@ Procure a peça pelo `nome` na constante `ITENS` e mude `x` e `y` (posição) ou
 ### Adicionar uma roupa nova
 1. Recorte a peça em PNG transparente e salve como `.webp` em `assets/itens/`, no tamanho em que ela vai aparecer no palco.
 2. Salve uma miniatura (cerca de 220 px) em `assets/thumbs/` com o mesmo nome.
-3. Acrescente uma linha na constante `ITENS` do `index.html`, copiando uma peça da mesma categoria e trocando `id`, `nome`, `x`, `y`, `w` e `h`.
+3. Acrescente uma linha na constante `ITENS` do `index.html`, copiando uma peça da mesma aba e trocando `id`, `nome`, `x`, `y`, `w` e `h`. Peças do mesmo `slot` não podem ser usadas juntas.
 
 ## Rodar no seu computador
 
